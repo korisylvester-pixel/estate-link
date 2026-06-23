@@ -54,3 +54,7 @@ async def conversion_stats(_=Depends(get_current_user)):
         "monthly_volume": [820, 940, 880, 1050, 1180, 1284],
         "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     }
+
+# @router.get("/dashboard")
+# async def dashboard_stats():
+#     return {"debug": "analytics route works"}

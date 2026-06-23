@@ -11,11 +11,14 @@ from app.api.routes import (
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    try:
+        async with engine.begin() as conn:
+            await conn.run_sync(Base.metadata.create_all)
+            print("DB connected successfully")
+    except Exception as e:
+        print("DB connection failed at startup:", e)
     yield
     await engine.dispose()
-
 
 app = FastAPI(
     title="EstateLink API",
@@ -27,7 +30,7 @@ app = FastAPI(
 # CORS must be added FIRST, before any other middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:3000"],
+    allow_origins=["http://localhost:3000", "http://localhost:5173", "http://127.0.0.1:3000, estatelink-fixed2.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
